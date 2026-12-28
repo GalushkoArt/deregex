@@ -1,0 +1,53 @@
+# Only what differs from the default configuration of detekt.
+
+complexity:
+  CyclomaticComplexMethod:
+    ignoreSimpleWhenEntries: true
+  LongParameterList:
+    constructorThreshold: 8
+  NestedBlockDepth:
+    threshold: 5
+  TooManyFunctions:
+    thresholdInClasses: 15
+    thresholdInFiles: 15
+    thresholdInObjects: 15
+    ignorePrivate: true
+
+exceptions:
+  SwallowedException:
+    # Running into the limit of an optional step only means to go on without it.
+    allowedExceptionNameRegex: '_|(ignore|expected).*'
+
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreNamedArgument: true
+  MaxLineLength:
+    maxLineLength: 160
+  ReturnCount:
+    max: 6
+  ThrowsCount:
+    max: 3
+
+formatting:
+  MaximumLineLength:
+    maxLineLength: 160
+  ParameterListWrapping:
+    maxLineLength: 160
+  PropertyWrapping:
+    maxLineLength: 160
+  Wrapping:
+    maxLineLength: 160
+  ArgumentListWrapping:
+    active: false
+  Indentation:
+    active: true
+  NoUnusedImports:
+    active: true
+  TrailingCommaOnCallSite:
+    active: true
+    useTrailingCommaOnCallSite: true
+  TrailingCommaOnDeclarationSite:
+    active: true
+    useTrailingCommaOnDeclarationSite: true

@@ -1,0 +1,213 @@
+public abstract class art/galushko/deregex/Cardinality {
+	public final fun exactIntOrNull ()Ljava/lang/Integer;
+	public final fun exactLongOrNull ()Ljava/lang/Long;
+	public final fun exactOrNull ()Ljava/math/BigInteger;
+	public abstract fun isEmpty ()Z
+	public abstract fun isExact ()Z
+	public final fun saturatedIntOrNull ()Ljava/lang/Integer;
+	public final fun saturatedLongOrNull ()Ljava/lang/Long;
+}
+
+public final class art/galushko/deregex/Cardinality$Exact : art/galushko/deregex/Cardinality {
+	public fun <init> (Ljava/math/BigInteger;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCount ()Ljava/math/BigInteger;
+	public fun hashCode ()I
+	public fun isEmpty ()Z
+	public fun isExact ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class art/galushko/deregex/Cardinality$ExceedsLimit : art/galushko/deregex/Cardinality {
+	public fun <init> (I)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMinBitLength ()I
+	public fun hashCode ()I
+	public fun isEmpty ()Z
+	public fun isExact ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class art/galushko/deregex/Cardinality$Unknown : art/galushko/deregex/Cardinality {
+	public fun <init> (Lart/galushko/deregex/CardinalityUnknownReason;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Lart/galushko/deregex/CardinalityUnknownReason;
+	public fun hashCode ()I
+	public fun isEmpty ()Z
+	public fun isExact ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class art/galushko/deregex/CardinalityUnknownReason : java/lang/Enum {
+	public static final field STATE_LIMIT_EXCEEDED Lart/galushko/deregex/CardinalityUnknownReason;
+	public static final field WORK_LIMIT_EXCEEDED Lart/galushko/deregex/CardinalityUnknownReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lart/galushko/deregex/CardinalityUnknownReason;
+	public static fun values ()[Lart/galushko/deregex/CardinalityUnknownReason;
+}
+
+public final class art/galushko/deregex/CharOrdering : java/lang/Enum {
+	public static final field CODE_POINT Lart/galushko/deregex/CharOrdering;
+	public static final field READABLE Lart/galushko/deregex/CharOrdering;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lart/galushko/deregex/CharOrdering;
+	public static fun values ()[Lart/galushko/deregex/CharOrdering;
+}
+
+public final class art/galushko/deregex/CharUniverse {
+	public static final field ASCII Lart/galushko/deregex/CharUniverse;
+	public static final field ASCII_PRINTABLE Lart/galushko/deregex/CharUniverse;
+	public static final field BMP Lart/galushko/deregex/CharUniverse;
+	public static final field Companion Lart/galushko/deregex/CharUniverse$Companion;
+	public static final field LATIN_1_PRINTABLE Lart/galushko/deregex/CharUniverse;
+	public static final field UNICODE Lart/galushko/deregex/CharUniverse;
+	public synthetic fun <init> ([IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public static final fun ofChars (Ljava/lang/String;)Lart/galushko/deregex/CharUniverse;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class art/galushko/deregex/CharUniverse$Companion {
+	public final fun ofChars (Ljava/lang/String;)Lart/galushko/deregex/CharUniverse;
+}
+
+public final class art/galushko/deregex/Deregex {
+	public static final field Companion Lart/galushko/deregex/Deregex$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lart/galushko/deregex/RegexOptions;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun cardinality ()Lart/galushko/deregex/Cardinality;
+	public static final fun compile (Ljava/lang/String;)Lart/galushko/deregex/Deregex;
+	public static final fun compile (Ljava/lang/String;Lart/galushko/deregex/RegexOptions;)Lart/galushko/deregex/Deregex;
+	public final fun estimatedMemoryBytes ()J
+	public final fun generate ()Ljava/lang/String;
+	public final fun generateAt (J)Ljava/lang/String;
+	public final fun generateNonMatching ()Ljava/lang/String;
+	public final fun generateNonMatchingOrNull ()Ljava/lang/String;
+	public final fun generateOrNull ()Ljava/lang/String;
+	public final fun getMaxLength ()Ljava/lang/Integer;
+	public final fun getMinLength ()Ljava/lang/Integer;
+	public final fun getOptions ()Lart/galushko/deregex/RegexOptions;
+	public final fun getPattern ()Ljava/lang/String;
+	public final fun values ()Lkotlin/sequences/Sequence;
+	public final fun withLength ()Lart/galushko/deregex/Deregex;
+	public final fun withLength (Ljava/lang/Integer;)Lart/galushko/deregex/Deregex;
+	public final fun withLength (Ljava/lang/Integer;Ljava/lang/Integer;)Lart/galushko/deregex/Deregex;
+	public static synthetic fun withLength$default (Lart/galushko/deregex/Deregex;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Object;)Lart/galushko/deregex/Deregex;
+}
+
+public final class art/galushko/deregex/Deregex$Companion {
+	public final fun compile (Ljava/lang/String;)Lart/galushko/deregex/Deregex;
+	public final fun compile (Ljava/lang/String;Lart/galushko/deregex/RegexOptions;)Lart/galushko/deregex/Deregex;
+	public static synthetic fun compile$default (Lart/galushko/deregex/Deregex$Companion;Ljava/lang/String;Lart/galushko/deregex/RegexOptions;ILjava/lang/Object;)Lart/galushko/deregex/Deregex;
+}
+
+public final class art/galushko/deregex/MatchMode : java/lang/Enum {
+	public static final field FULL Lart/galushko/deregex/MatchMode;
+	public static final field SUBSTRING Lart/galushko/deregex/MatchMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lart/galushko/deregex/MatchMode;
+	public static fun values ()[Lart/galushko/deregex/MatchMode;
+}
+
+public final class art/galushko/deregex/RegexDialect : java/lang/Enum {
+	public static final field ECMA_262 Lart/galushko/deregex/RegexDialect;
+	public static final field JAVA Lart/galushko/deregex/RegexDialect;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lart/galushko/deregex/RegexDialect;
+	public static fun values ()[Lart/galushko/deregex/RegexDialect;
+}
+
+public abstract class art/galushko/deregex/RegexGenerationException : java/lang/IllegalArgumentException {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getPattern ()Ljava/lang/String;
+}
+
+public final class art/galushko/deregex/RegexLimitExceededException : art/galushko/deregex/RegexGenerationException {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getLimit ()J
+	public final fun getLimitName ()Ljava/lang/String;
+}
+
+public final class art/galushko/deregex/RegexOptions {
+	public static final field Companion Lart/galushko/deregex/RegexOptions$Companion;
+	public static final field DEFAULT Lart/galushko/deregex/RegexOptions;
+	public static final field DEFAULT_MAX_OUTPUT_LENGTH I
+	public static final field DEFAULT_MAX_PATTERN_LENGTH I
+	public static final field DEFAULT_MAX_STATES I
+	public static final field ECMA_262 Lart/galushko/deregex/RegexOptions;
+	public static final field MAX_ALLOWED_OUTPUT_LENGTH I
+	public static final field MAX_ALLOWED_PATTERN_LENGTH I
+	public static final field MAX_ALLOWED_STATES I
+	public synthetic fun <init> (Lart/galushko/deregex/RegexOptionsBuilder;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun builder ()Lart/galushko/deregex/RegexOptionsBuilder;
+	public static final fun ecma262Builder ()Lart/galushko/deregex/RegexOptionsBuilder;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCharOrdering ()Lart/galushko/deregex/CharOrdering;
+	public final fun getCharUniverse ()Lart/galushko/deregex/CharUniverse;
+	public final fun getCustomSpaceChars ()Ljava/lang/String;
+	public final fun getDialect ()Lart/galushko/deregex/RegexDialect;
+	public final fun getMatchMode ()Lart/galushko/deregex/MatchMode;
+	public final fun getMaxOutputLength ()I
+	public final fun getMaxPatternLength ()I
+	public final fun getMaxStates ()I
+	public final fun getSelection ()Lart/galushko/deregex/SelectionMode;
+	public fun hashCode ()I
+	public final fun toBuilder ()Lart/galushko/deregex/RegexOptionsBuilder;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class art/galushko/deregex/RegexOptions$Companion {
+	public final synthetic fun build (Lkotlin/jvm/functions/Function1;)Lart/galushko/deregex/RegexOptions;
+	public final fun builder ()Lart/galushko/deregex/RegexOptionsBuilder;
+	public final fun ecma262Builder ()Lart/galushko/deregex/RegexOptionsBuilder;
+}
+
+public final class art/galushko/deregex/RegexOptionsBuilder {
+	public synthetic fun <init> (Lart/galushko/deregex/RegexDialect;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun build ()Lart/galushko/deregex/RegexOptions;
+	public final fun charOrdering (Lart/galushko/deregex/CharOrdering;)Lart/galushko/deregex/RegexOptionsBuilder;
+	public final fun charUniverse (Lart/galushko/deregex/CharUniverse;)Lart/galushko/deregex/RegexOptionsBuilder;
+	public final fun customSpaceChars (Ljava/lang/String;)Lart/galushko/deregex/RegexOptionsBuilder;
+	public final fun dialect (Lart/galushko/deregex/RegexDialect;)Lart/galushko/deregex/RegexOptionsBuilder;
+	public final fun matchMode (Lart/galushko/deregex/MatchMode;)Lart/galushko/deregex/RegexOptionsBuilder;
+	public final fun maxOutputLength (I)Lart/galushko/deregex/RegexOptionsBuilder;
+	public final fun maxPatternLength (I)Lart/galushko/deregex/RegexOptionsBuilder;
+	public final fun maxStates (I)Lart/galushko/deregex/RegexOptionsBuilder;
+	public final fun selection (Lart/galushko/deregex/SelectionMode;)Lart/galushko/deregex/RegexOptionsBuilder;
+}
+
+public final class art/galushko/deregex/RegexSyntaxException : art/galushko/deregex/RegexGenerationException {
+	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getIndex ()I
+}
+
+public abstract class art/galushko/deregex/SelectionMode {
+}
+
+public final class art/galushko/deregex/SelectionMode$Random : art/galushko/deregex/SelectionMode {
+	public fun <init> (J)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSeed ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class art/galushko/deregex/SelectionMode$Sequential : art/galushko/deregex/SelectionMode {
+	public static final field INSTANCE Lart/galushko/deregex/SelectionMode$Sequential;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class art/galushko/deregex/UnsatisfiablePatternException : art/galushko/deregex/RegexGenerationException {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDetail ()Ljava/lang/String;
+}
+
+public final class art/galushko/deregex/UnsupportedRegexFeatureException : art/galushko/deregex/RegexGenerationException {
+	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getFeature ()Ljava/lang/String;
+	public final fun getIndex ()I
+}
+

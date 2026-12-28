@@ -1,0 +1,16 @@
+name: Feature request
+description: Syntax that deregex should support, or something that the API cannot do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What do you want to do, and with which patterns? See docs/syntax.md for what is supported, and why some features are not.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: How could it look in code?

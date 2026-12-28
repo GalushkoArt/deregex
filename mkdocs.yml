@@ -1,0 +1,74 @@
+site_name: deregex
+site_description: Generates strings that match a regular expression, and strings that do not.
+site_url: https://docs.galushko.art/deregex/
+repo_name: GalushkoArt/deregex
+repo_url: https://github.com/GalushkoArt/deregex
+copyright: Copyright &copy; 2026 <a href="https://galushko.art">Artem Galushko</a>
+
+# ./gradlew docsFullBuild stages the pages, builds the site, and merges the Dokka sitemap.
+docs_dir: build/docs/pages
+site_dir: build/docs/public/deregex
+
+strict: true
+validation:
+  links:
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to system preference
+  features:
+    - content.code.copy
+    - navigation.footer
+    - navigation.top
+    - toc.follow
+    - search.highlight
+    - search.suggest
+
+markdown_extensions:
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/GalushkoArt/deregex
+
+nav:
+  - Overview: index.md
+  - Supported syntax: syntax.md
+  - Limits: limits.md
+  - Order of strings: order.md
+  - Random sampling: random-sampling.md
+  - How it works: how-it-works.md
+  - API reference: api/index.html
+  - Changelog: changelog.md

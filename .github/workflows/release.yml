@@ -1,0 +1,136 @@
+# See RELEASING.md for the whole procedure.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version in gradle.properties, for example 0.1.0
+        required: true
+        type: string
+      target:
+        description: First maven-central. After you published the upload there, github-release.
+        required: true
+        type: choice
+        options:
+          - maven-central
+          - github-release
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  VERSION: ${{ inputs.version }}
+
+jobs:
+  validate:
+    if: inputs.target == 'maven-central'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check branch, version, changelog, and tag
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          [[ "$GITHUB_REF" == refs/heads/main ]] || fail "Releases are made from main, not from $GITHUB_REF."
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]] || fail "Version '$VERSION' is not valid SemVer."
+          grep -Fxq "version=$VERSION" gradle.properties || fail "gradle.properties has another version."
+          awk -v v="$VERSION" '
+            $0 == "## " v || index($0, "## " v " ") == 1 { found = 1; exit }
+            END { exit !found }
+          ' CHANGELOG.md || fail "CHANGELOG.md has no section for $VERSION."
+          ! git rev-parse -q --verify "refs/tags/$VERSION" > /dev/null || fail "The tag $VERSION exists already."
+
+  maven-central:
+    if: inputs.target == 'maven-central'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-disabled: true
+      - name: Take the release notes from the changelog
+        run: |
+          awk -v v="$VERSION" '
+            index($0, "## ") == 1 { inside = ($0 == "## " v || index($0, "## " v " ") == 1); next }
+            /^\[.*\]: / { next }
+            inside
+          ' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md
+      - name: Check that no other upload waits for its release
+        run: |
+          # The list has the drafts too. If GitHub does not answer, this step fails instead of taking the list for empty.
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name' > releases.txt
+          if grep -Fxq "$VERSION" releases.txt; then
+            echo "::error::There is a draft of $VERSION. Drop its deployment in the Central Portal, and delete the draft."
+            exit 1
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # Run tests and checks without signing or Maven Central secrets in the environment.
+      - name: Run checks
+        run: ./gradlew check
+      - name: Upload signed artifacts to Maven Central
+        run: ./gradlew publishToMavenCentral
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_KEY_PASSWORD }}
+      # The draft keeps the commit and the jar of the upload, whatever is merged before the release. GitHub creates the tag
+      # when the draft is published.
+      - name: Draft the release for this commit
+        run: |
+          gh release create "$VERSION" "build/libs/deregex-$VERSION.jar" --draft --target "$GITHUB_SHA" --title "$VERSION" \
+            --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  github-release:
+    if: inputs.target == 'github-release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      actions: write
+      contents: write
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check branch and version
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          [[ "$GITHUB_REF" == refs/heads/main ]] || fail "Releases are made from main, not from $GITHUB_REF."
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]] || fail "Version '$VERSION' is not valid SemVer."
+      - name: Check that Maven Central has the jar of the draft
+        run: |
+          jar="deregex-$VERSION.jar"
+          curl --fail --silent --show-error --output central.jar --retry 6 --retry-delay 10 --retry-all-errors \
+            "https://repo1.maven.org/maven2/art/galushko/deregex/deregex/$VERSION/$jar"
+          gh release download "$VERSION" --pattern "$jar"
+          cmp central.jar "$jar"
+      - name: Publish the draft, which creates the tag
+        run: gh release edit "$VERSION" --draft=false
+      - name: Deploy docs site
+        # The release above is published with GITHUB_TOKEN; GitHub suppresses events from that
+        # token, so docs.yml's `release: published` trigger never fires. Dispatch it explicitly
+        # from the new release tag instead.
+        run: gh workflow run docs.yml --ref "$VERSION"

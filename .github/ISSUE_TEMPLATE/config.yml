@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://docs.galushko.art/deregex/
+    about: Guides, supported syntax, limits, and API reference.
+  - name: Security vulnerability
+    url: https://github.com/GalushkoArt/deregex/security/advisories/new
+    about: Report vulnerabilities in private.

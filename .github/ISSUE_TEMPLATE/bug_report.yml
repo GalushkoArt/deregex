@@ -1,0 +1,34 @@
+name: Bug report
+description: A wrong string, a wrong count, a pattern that should compile, or an unexpected exception
+labels: [bug]
+body:
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      description: The pattern, the options, and the call. Shorten the pattern as much as you can.
+      placeholder: Deregex.compile("a|b").generateAt(1)
+      render: kotlin
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: The returned value or the exception.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What the original engine does with the same pattern helps most.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of deregex and of Java
+      placeholder: deregex 0.1.0, Temurin 21.0.2
+    validations:
+      required: true
